@@ -15,7 +15,7 @@
  * ============================================================ */
 
 const DEFAULT_BASE = 'https://api.deepseek.com/v1';
-const DEFAULT_MODEL = 'deepseek-chat';
+const DEFAULT_MODEL = 'deepseek-flash';
 
 const PRIORITIES = ['P1', 'P2', 'P3'];
 
@@ -86,7 +86,7 @@ async function repairJson(base, key, model, sys, prose) {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({
         model: model,
-        max_tokens: 4096,
+        max_tokens: 8192,
         temperature: 0,
         response_format: { type: 'json_object' },
         messages: [
@@ -199,7 +199,7 @@ export async function onRequestPost({ request, env }) {
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
       body: JSON.stringify({
         model,
-        max_tokens: 4096,
+        max_tokens: 8192,
         temperature: 0.15,
         response_format: { type: 'json_object' },
         messages: [

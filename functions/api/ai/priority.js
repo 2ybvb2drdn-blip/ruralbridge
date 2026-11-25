@@ -14,8 +14,8 @@
  *      保证录入流程永远不阻塞。
  * ============================================================ */
 
-const DEFAULT_BASE = 'https://api.aivbv.cn/v1';
-const DEFAULT_MODEL = 'deepseek-v4.1-flash';
+const DEFAULT_BASE = 'https://api.deepseek.com/v1';
+const DEFAULT_MODEL = 'deepseek-chat';
 
 const PRIORITIES = ['P1', 'P2', 'P3'];
 
@@ -71,7 +71,7 @@ function parseLooseJson(text) {
 }
 
 /* ---------- 二次修复：把非 JSON 输出现场改写成 JSON ----------
- * 实测上游 deepseek-v4.1-flash 会无视 response_format 直接输出 markdown 散文。
+ * 实测中转站 deepseek-v4.1-flash（aivbv）会无视 response_format 直接输出 markdown 散文。
  * 与其赌某个模型遵守协议（本地拿不到 API key，无法枚举验证），
  * 不如在解析失败时做一次补救：把它自己写的散文回灌，
  * 明确要求只输出 JSON。模型对自己的内容有完整上下文，改写成功率很高。

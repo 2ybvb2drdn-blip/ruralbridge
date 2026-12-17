@@ -1085,8 +1085,8 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 .entry-text b { color:var(--ink); font-size:16px; }
 .annotation { display:grid; place-items:center; width:9em; min-height:3.4em; font-size:15px;
   font-weight:600; background:center/contain no-repeat; }
-.annotation.red { color:var(--red); background-image:url(../img/hand/circle-red.svg); transform:rotate(-.5deg); }
-.annotation.yellow { color:var(--yellow); background-image:url(../img/hand/hi-yellow.svg); background-position:center 69%; }
+.annotation.red { color:var(--red); background-image:url(../img/hand/circle-red.svg); transform:rotate(-.6deg); }
+.annotation.yellow { color:var(--yellow); background-image:url(../img/hand/box-yellow.svg); transform:rotate(.5deg); }
 .annotation.green { color:var(--green); background-image:url(../img/hand/sq-olive.svg); background-position:center 80%; }
 @media (max-width:700px) {
   .paper .topbar { padding:0 12px; }

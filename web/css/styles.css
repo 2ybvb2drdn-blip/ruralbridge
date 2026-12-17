@@ -1,4 +1,4 @@
-/* 乡育心桥 · 登录和班级概览使用手账主题。 */
+/* 乡育心桥 · 全站手账主题。 */
 @font-face {
   font-family:"Bridge Journal"; font-weight:400; font-display:swap;
   src:url("../fonts/wenkai-app.woff2") format("woff2");
@@ -16,9 +16,11 @@
   --ink:#2E2418;
   --muted:#6B5943;
   --faint:#8A7659;
+  /* 主色：鼠尾草绿——比蓝更接近"安静/生长"，是心理服务的常见色相 */
   --brand:#7A4E24;
   --brand-2:#5E3A19;
   --brand-dim:#F6EFDD;
+  --brand-bd:#D8C9A6;
   --green:#2F6B3C;
   --green-bg:#E4EFDF;
   --green-bd:#B9CBAC;
@@ -54,37 +56,17 @@
   --shadow-md:0 4px 14px rgba(120,95,70,.07), 0 14px 44px rgba(120,95,70,.08);
   --shadow-lg:0 18px 60px rgba(120,95,70,.14);
 }
-/* 其余视图保留原配色和系统字体。 */
-body:not(.paper) {
-  /* 风险色：浅底上必须压深才够对比，同时保留语义 */
-  --green:#2A6E47;  --green-bg:#E9F4ED;  --green-bd:#C6E2D1;
-  --yellow:#935C0E; --yellow-bg:#FBF1DE; --yellow-bd:#EEDCB8;
-  --red:#A83A32;    --red-bg:#FBEAE7;    --red-bd:#F0CDC7;
-
-  /* 文字：暖深棕，不用纯黑；纯黑在暖底上会显得生硬 */
-  --ink:#2C2622;
-  --muted:#6A5C54;
-  --faint:#8C7E72;
-
-  /* 描边：暖米色，比灰线更柔和 */
-  --line:#E4D7C9;
-  --line-2:#DFD2C5;
-
-  /* 主色：鼠尾草绿——比蓝更接近"安静/生长"，是心理服务的常见色相 */
-  --brand:#547556;
-  --brand-2:#4F6E53;
-  --brand-dim:#EEF3EE;
-
-  /* 表面：暖米白页面 + 纯白卡片，形成柔和的层次 */
-  --bg:#FBF7F2;
-  --bg-warm:#F5EDE4;
-  --card:#FFFFFF;
-  --card-2:#FBF7F3;
-  --card-3:#F4EDE6;
-}
+/* 全站手账主题：:root 即纸色色板，不再保留旧暖色覆盖块。 */
 body.paper {
   --font-serif:"Bridge Journal","Kaiti SC",KaiTi,serif;
   --font-sans:"Bridge Journal","PingFang SC","Microsoft YaHei",sans-serif;
+  /* 手账感：小而不规则的圆角、纸张叠层投影，全站统一生效 */
+  --r-sm:5px;
+  --r-md:7px;
+  --r-lg:9px;
+  --r-pill:8px;
+  --shadow:0 1px 2px #593c1821, 2px 5px 14px #593c1814;
+  --shadow-md:0 2px 4px #593c1824, 4px 12px 28px #593c181c;
   background-image:var(--weave);
 }
 .paper :focus-visible { outline:3px solid var(--olive-2); outline-offset:3px; }
@@ -119,16 +101,16 @@ input:focus, select:focus, textarea:focus { border-color:var(--brand-2);
 .btn.sm { padding:6px 13px; font-size:12.5px; border-radius:var(--r-pill); box-shadow:none; }
 /* ---------------- 应用外壳 ---------------- */
 #app { display:none; }
-/* 顶栏：暖白半透明 + 极细描边，滚动时内容不会突然被硬边切断 */
-.topbar { background:rgba(251,247,242,.92); backdrop-filter:blur(12px); color:var(--ink);
+/* 顶栏：纸卡实色，滚动时内容从下方穿过不糊边 */
+.topbar { background:rgba(251,246,232,.94); backdrop-filter:blur(12px); color:var(--ink);
   border-bottom:1px solid var(--line);
   padding:0 26px; height:60px; display:flex; align-items:center; justify-content:space-between;
   position:sticky; top:0; z-index:20; }
 .topbar .t-left { display:flex; align-items:center; gap:10px; font-size:15.5px;
   font-weight:600; letter-spacing:.01em; }
-.topbar .t-left span.mark { width:30px;height:30px;border-radius:var(--r-md);background:var(--brand);
-  color:#fff; display:flex;align-items:center;justify-content:center;font-size:15px;
-  font-weight:600; box-shadow:0 2px 8px rgba(94,128,98,.2); }
+.topbar .t-left span.mark { width:36px;height:36px;background:transparent;color:var(--red);
+  display:grid;place-items:center;font-size:18px;
+  font-weight:600; box-shadow:none; }
 .topbar .t-right { display:flex; align-items:center; gap:14px; font-size:13px; }
 .topbar .t-right .who { color:var(--muted); }
 .topbar button.link { background:var(--card); color:var(--muted); border:1px solid var(--line-2); padding:6px 14px;
@@ -311,7 +293,7 @@ ol.steps li:not(:last-child):after { content:""; position:absolute; left:12.5px;
 .kb-terms { color:var(--faint); }
 .kb-none { padding:12px 2px; font-size:13.5px; color:var(--muted); }
 .kb-none-tip { margin-top:6px; font-size:12.5px; color:var(--faint); }
-.kb-cat-tag { font-size:11px; color:#b9a6e8; background:#EFEAF9;
+.kb-cat-tag { font-size:11px; color:#5E4A8A; background:#EFEAF9;
   border:1px solid #D9CDF0; padding:1px 7px; border-radius:var(--r-sm); }
 
 /* AI 补充卡片：必须一眼看出未经审核 */
@@ -462,8 +444,8 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
   align-items:center; justify-content:center; font-size:15px; color:#fff; background:var(--brand);
   font-weight:700; }
 .role-banner b { color:var(--ink); }
-.role-banner.counselor { border-left-color:#a08ad8; }
-.role-banner.counselor .rb-icon { background:#a08ad8; }
+.role-banner.counselor { border-left-color:#5E4A8A; }
+.role-banner.counselor .rb-icon { background:#5E4A8A; }
 
 /* 行动台账条目 */
 .act-col { display:flex; flex-direction:column; }
@@ -564,12 +546,12 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
   background:var(--card-3); color:var(--brand-2); border:1px solid var(--line-2); }
 .dim-tag.作业 { background:var(--yellow-bg); color:var(--yellow); border-color:var(--yellow-bd); }
 .dim-tag.活动 { background:var(--green-bg); color:var(--green); border-color:var(--green-bd); }
-.dim-tag.课堂 { background:#EAF1F7; color:#3D6E96; border-color:#CFE0EC; }
+.dim-tag.课堂 { background:#E9EFE6; color:#41521F; border-color:#C4D2BB; }
 .dim-tag.家校 { background:#EFEAF9; color:#b9a6e8; border-color:#D9CDF0; }
 .dim-tag.座位 { background:var(--card-3); color:var(--muted); }
 .src-tag { display:inline-block; padding:1px 8px; border-radius:var(--r-sm); font-size:11.5px;
   border:1px solid transparent; }
-.src-tag.ai  { background:#EAF1F7; color:#3D6E96; border-color:#CFE0EC; }
+.src-tag.ai  { background:#E9EFE6; color:#41521F; border-color:#C4D2BB; }
 .src-tag.sys { background:var(--yellow-bg); color:var(--yellow); border-color:var(--yellow-bd); }
 .src-tag.man { background:var(--card-3); color:var(--muted); border-color:var(--line-2); }
 .rate-bar { width:100%; min-width:80px; height:6px; border-radius:var(--r-sm); background:var(--card-3); overflow:hidden; }
@@ -595,7 +577,7 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 /* 技术卡 */
 .tech-card { background:var(--card); border:1px solid var(--line); border-radius:var(--r-md); padding:14px 16px;
   }
-.tech-card .tc-t { font-weight:700; font-size:14.5px; margin-bottom:6px; color:#b9a6e8; }
+.tech-card .tc-t { font-weight:700; font-size:14.5px; margin-bottom:6px; color:#5A4A7A; }
 .tech-card .tc-d { font-size:13px; color:var(--muted); line-height:1.65; }
 
 /* 危机流程清单 */
@@ -621,7 +603,7 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 /* AI 结论块 */
 .ai-block { border-left:4px solid var(--brand); background:var(--card-2); padding:12px 14px;
   border-radius:0 10px 10px 0; margin:10px 0; font-size:13.5px; color:var(--muted); }
-.ai-block.counselor { border-left-color:#a08ad8; background:#F7F4FC; }
+.ai-block.counselor { border-left-color:#5E4A8A; background:#F7F4FC; }
 .ai-block .ab-t { font-weight:700; margin-bottom:4px; color:var(--ink); }
 
 /* 小型列表 */
@@ -849,7 +831,7 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 .tbl-scroll::-webkit-scrollbar-track { background:transparent; }
 
 /* Firefox 细滚动条 */
-.scroll-box, .tbl-scroll { scrollbar-width:thin; scrollbar-color:#2e3c4d transparent; }
+.scroll-box, .tbl-scroll { scrollbar-width:thin; scrollbar-color:var(--muted) transparent; }
 
 @media (max-width:620px) {
   .scroll-box { max-height:260px; }
@@ -1047,7 +1029,7 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 #view-dash .ph-icon { width:62px; height:62px; filter:none; }
 #view-dash h2 { font-size:clamp(23px,3vw,30px); }
 #view-dash .page-head p { font-size:15px; }
-#view-dash .card, #metrics {
+.paper .card, .paper #metrics {
   background:var(--card); box-shadow:var(--paper-shadow); border:1px solid var(--line);
   border-radius:3px 7px 3px 5px; position:relative; min-width:0;
 }
@@ -1063,12 +1045,19 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 #metrics .red .lbl { background:url(../img/hand/hi-red.svg) center bottom/100% auto no-repeat; }
 #metrics .yellow .lbl { background:url(../img/hand/hi-yellow.svg) center bottom/100% auto no-repeat; }
 #metrics .green .lbl { background:url(../img/hand/hi-green.svg) center bottom/100% auto no-repeat; }
+/* 胶带：网格里的卡片顶部贴一条，交错颜色与角度；滚动容器内的网格不贴，避免被裁切 */
+.paper .grid:not(.scroll-box) > .card::before {
+  content:""; position:absolute; top:-12px; left:26px; width:98px; height:28px;
+  background:url(../img/hand/tape-yellow.svg) center/contain no-repeat;
+  pointer-events:none;
+}
+.paper .grid:not(.scroll-box) > .card:nth-child(2)::before { left:auto; right:24px; transform:rotate(5deg);
+  background-image:url(../img/hand/tape-tea.svg); }
+.paper .grid:not(.scroll-box) > .card:nth-child(3)::before { left:40%; transform:rotate(-3deg);
+  background-image:url(../img/hand/tape-olive.svg); }
 #view-dash .mt { margin-top:26px; }
 #view-dash h3 { font-size:20px; color:var(--brand-2); margin-bottom:12px; }
 .dash-summary { gap:22px; }
-.dash-summary .card::before { width:98px; height:28px; left:auto; top:-12px; right:24px;
-  background-image:url(../img/hand/tape-yellow.svg); }
-.dash-summary .card + .card::before { transform:rotate(6deg); background-image:url(../img/hand/tape-tea.svg); }
 .dash-summary .card:first-child { display:flex; flex-direction:column; }
 #distBar { margin:auto 0 0; }
 #distBar .bar-track { height:26px; border-radius:3px 8px 2px 5px; }
@@ -1088,6 +1077,101 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
 .annotation.red { color:var(--red); background-image:url(../img/hand/circle-red.svg); transform:rotate(-.6deg); }
 .annotation.yellow { color:var(--yellow); background-image:url(../img/hand/box-yellow.svg); transform:rotate(.5deg); }
 .annotation.green { color:var(--green); background-image:url(../img/hand/sq-olive.svg); background-position:center 80%; }
+
+/* ---------------- 全站手账化：组件层 ---------------- */
+/* 标题：荧光笔 / 铅笔底线，把手写感带到每个区块 */
+.paper .section-title { width:fit-content; padding:0 8px; letter-spacing:.02em;
+  background:url(../img/hand/sq-tea.svg) left bottom/100% 9px no-repeat; }
+.paper .page-head h2 { width:fit-content; padding:2px 12px 4px; margin-left:-8px;
+  background:url(../img/hand/hi-strong.svg) left 82%/100% 100% no-repeat; }
+
+/* 视图直属大卡顶部贴胶带（网格内卡片由另一条规则负责） */
+.paper .view > .card::before { content:""; position:absolute; top:-12px; left:30px;
+  width:98px; height:28px; transform:rotate(-2deg);
+  background:url(../img/hand/tape-tea.svg) center/contain no-repeat; pointer-events:none; }
+.paper .view > .card:nth-of-type(even)::before { left:auto; right:40px; transform:rotate(3deg);
+  background-image:url(../img/hand/tape-olive.svg); }
+
+/* 卡片内小标题不加线：每屏三四张卡，全划线会碎 */
+
+/* 按钮：铅笔描边 + 不规则圆角，主按钮像印章有硬阴影 */
+.paper .btn { border-radius:6px 3px 7px 4px; border-color:var(--line-2);
+  box-shadow:0 2px 0 var(--line-2); letter-spacing:.03em; }
+.paper .btn:hover { box-shadow:0 3px 0 var(--brand-2); }
+.paper .btn.ghost { box-shadow:none; border-style:dashed; border-color:var(--line-2); }
+.paper .btn.ghost:hover { border-style:solid; }
+
+/* 风险等级大字：沿用红圈/黄框/绿下划线批注体系 */
+.paper .lv { width:fit-content; padding:3px 16px; margin-left:-8px; min-height:1.6em;
+  background:center/100% 100% no-repeat; }
+.paper .lv[style*="--red"] { background-image:url(../img/hand/circle-red.svg); }
+.paper .lv[style*="--yellow"] { background-image:url(../img/hand/box-yellow.svg); }
+.paper .lv[style*="--green"] { background:url(../img/hand/sq-olive.svg) left 82%/100% 9px no-repeat; }
+
+/* 表单：纸卡底 + 手风圆角 */
+.paper input[type=text], .paper input[type=password], .paper select, .paper textarea {
+  border-radius:5px 3px 6px 4px; }
+
+/* 表格：行分隔改铅笔虚线 */
+.paper table.tb td { border-bottom:1px dashed var(--line); }
+.paper table.tb th { border-bottom:1px solid var(--line-2); }
+
+/* 提示条 / 弹窗 / 条目：统一小幅不规则圆角，去掉塑料感 */
+.paper .notice { border-radius:4px 8px 4px 7px; border:1px dashed var(--line-2);
+  border-left:3px solid var(--brand); }
+.paper .notice.warning { border-left-color:var(--yellow); }
+.paper .modal-box { border-radius:6px 3px 8px 4px; box-shadow:var(--paper-shadow), 0 24px 48px #2e241840; }
+.paper .act-item, .paper .case-card, .paper .tech-card, .paper .theory,
+.paper .stu-trend, .paper .kb-ai-card, .paper .sst-row, .paper .sp-row,
+.paper .empty, .paper .warm-note, .paper .ref-sheet { border-radius:5px 8px 4px 7px; }
+
+/* 知识类卡标题：紫改暖紫棕，与纸底协调 */
+.paper .tech-card .tc-t { color:#6B4A2F; }
+.paper .kb-cat-tag { color:#6B4A2F; background:var(--card-3); border-color:var(--line-2); }
+.paper .dim-tag.家校 { color:#6B4A2F; background:var(--card-3); border-color:var(--line-2); }
+
+/* 日期/数字输入框：原生控件默认白底，强制跟随纸卡 */
+.paper input[type=date], .paper input[type=number], .paper input[type=time] {
+  width:100%; padding:12px 14px; border:1px solid var(--line-2); border-radius:5px 3px 6px 4px;
+  font-size:14px; background:var(--card); color:var(--ink); font-family:inherit; outline:none;
+  min-height:44px; }
+.paper input[type=date]:focus, .paper input[type=number]:focus, .paper input[type=time]:focus {
+  border-color:var(--brand-2); box-shadow:0 0 0 3px #7a9c7e24; }
+/* Chromium 原生日期编辑器内部白底，置透明让纸卡透出 */
+.paper input[type=date]::-webkit-datetime-edit {
+  background:transparent; color:var(--ink); }
+.paper input[type=checkbox], .paper input[type=radio] { accent-color:var(--olive); }
+
+/* 报告页顶层卡片也在容器里，补上胶带 */
+.paper #classReport > .rep-strip, .paper #classReport > .rep-chg-line { position:relative; }
+.paper #classReport > .rep-strip::before { content:""; position:absolute; top:-13px; right:36px;
+  width:98px; height:28px; transform:rotate(2.5deg);
+  background:url(../img/hand/tape-yellow.svg) center/contain no-repeat; pointer-events:none; }
+
+/* 筛选/选项小控件：手绘边框感 */
+.paper .chip, .paper .kb-chip, .paper .pri-chip, .paper .rep-period,
+.paper .q-opts label, .paper .sst-opts label, .paper .kb-sug-b { border-radius:5px 3px 6px 4px; }
+.paper .chip, .paper .kb-chip { border-style:dashed; }
+.paper .chip.on, .paper .kb-chip.on { border-style:solid; }
+
+/* 时间线节点：小图章感 */
+.paper .stu-tl-item .body { border-radius:6px 3px 7px 4px; }
+.paper .check-list input[type=checkbox] { accent-color:var(--olive); }
+
+/* 白底残留统一换成纸色半透，叠在卡片上不突兀 */
+.paper .act-item.overdue { background:var(--red-bg); }
+.paper .act-item.q-warn { background:var(--yellow-bg); }
+.paper .sp-row.red { background:var(--red-bg); }
+.paper .q-item.hard { background:var(--red-bg); }
+.paper .stu-trend.up { background:var(--red-bg); }
+.paper .stu-trend.down { background:var(--green-bg); }
+.paper .stu-trend.flat { background:var(--yellow-bg); }
+.paper .stu-scale-card { background:var(--green-bg); }
+.paper .stu-scale-done { background:var(--card-2); }
+.paper .kb-ai-card { background:var(--yellow-bg); }
+.paper .kb-ai-card.kb-ai-no { background:var(--red-bg); }
+.paper .kb-ai-card.kb-ai-soft { background:var(--yellow-bg); }
+.paper .ai-block.counselor { background:var(--card-2); }
 @media (max-width:700px) {
   .paper .topbar { padding:0 12px; }
   .paper .topbar .t-left { font-size:15px; gap:5px; }

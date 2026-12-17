@@ -149,10 +149,10 @@ const ROLE_LOGIN = { teacher:['banzhuren123','王老师'], counselor:['xinli123'
       btn.click();
       await sleep(180);
 
-      const paper = role === 'teacher' && v === 'dash';
-      ok(`[${role}/${v}] 主题与浏览器栏一致`, d.body.classList.contains('paper') === paper &&
-         d.querySelector('meta[name="theme-color"]').content === (paper ? '#EFE4CB' : '#FBF7F2'));
-      if (paper) {
+      /* 全站手账主题：所有视图都应在纸色主题下 */
+      ok(`[${role}/${v}] 主题与浏览器栏一致`, d.body.classList.contains('paper') &&
+         d.querySelector('meta[name="theme-color"]').content === '#EFE4CB');
+      if (v === 'dash' && role === 'teacher') {
         for (const level of ['red','yellow','green']) {
           const tag = d.querySelector('#recent .annotation.' + level);
           ok(`风险批注 ${level} 保留分级文字`, text(tag) === w.RB.ui.LV[level].txt);

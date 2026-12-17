@@ -14,7 +14,7 @@
   }
 
   async function enterApp() {
-    U.setPaper(RB.state.user.role === 'teacher');
+    U.setPaper(true);
     $('#login').style.display = 'none';
     $('#app').style.display = 'block';
 

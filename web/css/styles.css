@@ -1,31 +1,61 @@
-/* ============================================================
- * 乡育心桥 · RuralBridge — 样式（深色 · 心理主题）
- *
- * 设计取向：沉静、低刺激、可长时间注视。
- *   - 底色用深蓝灰而非纯黑：纯黑对比过强，久看眼疲劳
- *   - 正文用暖白而非纯白：降低眩光，减轻夜间阅读负担
- *   - 主色用青绿而非亮蓝：青绿在心理语境里更接近"安静/疗愈"，
- *     亮蓝更像通用后台管理系统（那股"AI 味"的来源之一）
- *   - 风险三色保留红黄绿的语义，但整体降饱和，避免在深底上刺眼
- *   - 层级靠"表面递进"而不是到处堆阴影
- *
- * 工程约束：低端机与弱网友好（无外部字体、无框架依赖、纯 CSS）
- * ============================================================ */
+/* 乡育心桥 · 登录和班级概览使用手账主题。 */
+@font-face {
+  font-family:"Bridge Journal"; font-weight:400; font-display:swap;
+  src:url("../fonts/wenkai-app.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Bridge Journal"; font-weight:500 900; font-display:swap;
+  src:url("../fonts/wenkai-med.woff2") format("woff2");
+}
 :root {
-  /* ============================================================
-   * 配色参考真实心理咨询站点后重构（2026-11-11）
-   *
-   * 调研结论（抓取 headspace.com / calm.com / jiandanxinli.com 实测）：
-   *   Headspace 底色 #F9F4F2（暖米白），文字 #2D2C2B（暖深棕），
-   *     圆角 2rem 出现 75 次，白卡片 + 柔和投影，大量暖调摄影。
-   *   Calm      底色 #FAFBFC / #FCF0F2，同样浅色柔和。
-   *   简单心理   浅底 + 57 张真实图片 + 以文字排版为主。
-   *
-   * 共同特征：暖色调、大圆角、宽松留白、真实图像、克制的中性文字。
-   * 此前做的「深蓝灰底 + 3px 小圆角 + 细描边 + 无图」正好是后台管理系统
-   * 的视觉语言，与心理服务的「陪伴感」相反，这是 AI 味的真正来源。
-   * ============================================================ */
+  --bg:#EFE4CB;
+  --bg-warm:#EDE3C9;
+  --card:#FBF6E8;
+  --card-2:#F6EFDD;
+  --card-3:#EDE3C9;
+  --ink:#2E2418;
+  --muted:#6B5943;
+  --faint:#8A7659;
+  --brand:#7A4E24;
+  --brand-2:#5E3A19;
+  --brand-dim:#F6EFDD;
+  --green:#2F6B3C;
+  --green-bg:#E4EFDF;
+  --green-bd:#B9CBAC;
+  --yellow:#8A5A10;
+  --yellow-bg:#FAEFD8;
+  --yellow-bd:#DCC18D;
+  --red:#A63A2C;
+  --red-bg:#F8E4DE;
+  --red-bd:#E3B4A8;
+  --line:#CDBB98;
+  --line-2:#C3AE87;
+  --note:#FFF4CD;
+  --pen:#4A3A28;
+  --olive:#5A6B33;
+  --olive-2:#41521F;
+  --paper-shadow:0 2px 3px #593c1821, 1px 12px 26px #593c1814;
+  /* 参考 Steve Schoger 的 Hero Patterns 编织纹理，自绘短线并调整颜色、透明度。
+     https://heropatterns.com/ · https://creativecommons.org/licenses/by/4.0/ */
+  --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath stroke='%237a4e24' opacity='.065' d='M0 2h7m4 0h2m3 1h7M3 8h5m5 2h8M0 16h3m2-2h9m2 5h6M3 21h9M2 4v6m7-9v4m1 6v6m10-12v3m-5 4v5M1 18v4m21-10v3'/%3E%3C/svg%3E");
 
+  /* 圆角：参考 Headspace，大圆角是这个品类的视觉签名 */
+  --r-sm:10px;
+  --r-md:18px;
+  --r-lg:26px;
+  --r-pill:999px;
+
+  /* 字体：标题仍用衬线保留"记录感"，但换成中文更易读的宋体族 */
+  --font-serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+
+  /* 投影：暖调、极柔，模拟自然光；不再是纯黑的硬阴影 */
+  --shadow:0 2px 8px rgba(120,95,70,.05), 0 8px 28px rgba(120,95,70,.06);
+  --shadow-md:0 4px 14px rgba(120,95,70,.07), 0 14px 44px rgba(120,95,70,.08);
+  --shadow-lg:0 18px 60px rgba(120,95,70,.14);
+}
+/* 其余视图保留原配色和系统字体。 */
+body:not(.paper) {
   /* 风险色：浅底上必须压深才够对比，同时保留语义 */
   --green:#2A6E47;  --green-bg:#E9F4ED;  --green-bd:#C6E2D1;
   --yellow:#935C0E; --yellow-bg:#FBF1DE; --yellow-bd:#EEDCB8;
@@ -51,22 +81,13 @@
   --card:#FFFFFF;
   --card-2:#FBF7F3;
   --card-3:#F4EDE6;
-
-  /* 圆角：参考 Headspace，大圆角是这个品类的视觉签名 */
-  --r-sm:10px;
-  --r-md:18px;
-  --r-lg:26px;
-  --r-pill:999px;
-
-  /* 字体：标题仍用衬线保留"记录感"，但换成中文更易读的宋体族 */
-  --font-serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
-  --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-
-  /* 投影：暖调、极柔，模拟自然光；不再是纯黑的硬阴影 */
-  --shadow:0 2px 8px rgba(120,95,70,.05), 0 8px 28px rgba(120,95,70,.06);
-  --shadow-md:0 4px 14px rgba(120,95,70,.07), 0 14px 44px rgba(120,95,70,.08);
-  --shadow-lg:0 18px 60px rgba(120,95,70,.14);
 }
+body.paper {
+  --font-serif:"Bridge Journal","Kaiti SC",KaiTi,serif;
+  --font-sans:"Bridge Journal","PingFang SC","Microsoft YaHei",sans-serif;
+  background-image:var(--weave);
+}
+.paper :focus-visible { outline:3px solid var(--olive-2); outline-offset:3px; }
 * { box-sizing:border-box; }
 html,body { margin:0; padding:0; }
 body {
@@ -76,19 +97,7 @@ body {
 }
 a { color:var(--brand-2); }
 
-/* ---------------- 登录页 ---------------- */
-/* 登录页：暖米渐变底 + 白色大圆角卡片。
-   参考 Calm / Headspace 的首屏做法：用柔和暖色渐变托住，不用纯色块。 */
-.login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px;
-  background:linear-gradient(168deg,#FDFAF6 0%,#F7EFE5 52%,#F2E8DC 100%); }
-.login-card { width:100%; max-width:412px; background:var(--card); border-radius:var(--r-lg);
-  padding:40px 36px 34px; border:1px solid var(--line); box-shadow:var(--shadow-md); }
-.brand-row { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:4px; }
-.brand-mark { width:44px; height:44px; border-radius:var(--r-md); flex:none;
-  background:var(--brand); color:#fff; box-shadow:0 4px 14px rgba(94,128,98,.24);
-  display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; }
-.brand-name { font-size:21px; font-weight:700; letter-spacing:.02em; color:var(--ink); }
-.brand-sub { color:var(--muted); font-size:13px; margin:10px 0 26px; text-align:center; line-height:1.7; }
+/* ---------------- 通用表单 ---------------- */
 label.field { display:block; font-size:12.5px; color:var(--muted); margin:16px 0 7px; font-weight:500; }
 input[type=text], input[type=password], select, textarea {
   width:100%; padding:12px 14px; border:1px solid var(--line-2); border-radius:var(--r-md);
@@ -108,11 +117,6 @@ input:focus, select:focus, textarea:focus { border-color:var(--brand-2);
 .btn.ghost:hover { background:var(--brand-dim); border-color:var(--brand); box-shadow:none; }
 .btn.full { width:100%; margin-top:24px; padding:13px; letter-spacing:.08em; }
 .btn.sm { padding:6px 13px; font-size:12.5px; border-radius:var(--r-pill); box-shadow:none; }
-.hint { margin-top:18px; padding:14px 16px; background:var(--card-2); border:1px solid var(--line);
-  border-radius:var(--r-md); font-size:12.5px; color:var(--muted); }
-.hint b { color:var(--ink); }
-.err { color:var(--red); font-size:13px; margin-top:10px; min-height:18px; }
-
 /* ---------------- 应用外壳 ---------------- */
 #app { display:none; }
 /* 顶栏：暖白半透明 + 极细描边，滚动时内容不会突然被硬边切断 */
@@ -200,11 +204,7 @@ input:focus, select:focus, textarea:focus { border-color:var(--brand-2);
 .metric.y .num, .metric.yellow .num { color:var(--yellow); }
 .metric.r .num, .metric.red .num { color:var(--red); }
 
-/* 指标行容器：一行到底，不下沉成卡片 */
-#metrics { display:flex; align-items:stretch; flex-wrap:wrap; gap:0;
-  padding:16px 0 18px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 @media (max-width:620px){
-  #metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:18px 0; }
   .metric { padding:0 14px; }
   .metric:nth-child(odd) { border-left:none; padding-left:0; }
 }
@@ -904,19 +904,6 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
   margin:3px 0 0; font-size:12.5px; color:var(--muted); line-height:1.6;
 }
 
-/* 登录页插图：门厅气质，比纯文字卡片更容易让人放松 */
-.login-art {
-  display:block; width:72px; height:72px; margin:0 auto 16px;
-  object-fit:contain;
-  filter:drop-shadow(0 8px 22px rgba(94,128,98,.16));
-}
-.login-warm {
-  margin:14px 0 0; padding:11px 14px; border-radius:var(--r-sm);
-  background:#F2F6F2; border-left:2px solid var(--brand);
-  font-size:12.5px; color:var(--muted); line-height:1.7;
-}
-.login-warm b { color:var(--brand-2); font-weight:600; }
-
 /* 顶栏左侧的小图标：44px 太大，这里用小一号 */
 .topbar .t-left img { width:22px; height:22px; object-fit:contain; flex:none; }
 
@@ -965,17 +952,163 @@ footer.site .disc { max-width:760px; margin:0 auto; padding:10px 14px; backgroun
   .page-head h2 { font-size:17px; }
 }
 
-/* 登录页品牌副标题（与 .brand-sub 区分：这个是紧贴品牌名的小字） */
-.brand-sub-inline {
-  font-size:11.5px; color:var(--faint); margin-top:2px; letter-spacing:.04em;
-}
-/* .brand-row 现在没有左侧 mark 了，改为左对齐即可 */
-.login-card .brand-row { justify-content:flex-start; margin-bottom:4px; }
-
-/* 登录页测试账号说明 */
-.hint-note { margin-top:10px; font-size:12px; color:var(--muted); line-height:1.7; }
-.hint-note b { color:var(--ink); }
-
 /* 学生端语气：整体留白更宽松，标题更暖 */
 .view[data-tone="warm"] .page-head { margin-bottom:10px; }
 .view[data-tone="warm"] .card { border-color:var(--warm-bd); }
+
+/* 登录页 · 两张纸。只旋转底纸，避免移动端文字和输入光标模糊。 */
+.login-wrap {
+  min-height:100vh; min-height:100svh; display:flex; align-items:center; justify-content:center;
+  padding:48px 32px; gap:clamp(20px,4vw,60px);
+  background:var(--weave), linear-gradient(148deg,#F7EFD9,var(--bg) 52%,#E6D7B5);
+}
+.login-card, .account-note { position:relative; isolation:isolate; min-width:0; }
+.login-card { width:448px; padding:44px 38px 22px; }
+.account-note { width:368px; padding:32px 30px 28px; color:var(--muted); }
+.login-card::before, .account-note::before {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:var(--card); border:1px solid var(--line); border-radius:4px 2px 6px 3px;
+  transform:rotate(-1deg); box-shadow:var(--paper-shadow), 5px 6px 0 -1px var(--card-3), 6px 7px var(--line);
+}
+.account-note::before {
+  transform:rotate(1.6deg); box-shadow:var(--paper-shadow);
+  background:repeating-linear-gradient(transparent 0 27px,#8A76591C 27px 28px),var(--note);
+}
+.login-card::after, .account-note::after, .dash-summary .card::before {
+  content:""; position:absolute; pointer-events:none; top:-17px; left:calc(50% - 64px);
+  width:128px; height:38px; transform:rotate(-5deg);
+  background:url(../img/hand/tape-olive.svg) center/contain no-repeat;
+}
+.account-note::after { left:auto; right:18px; top:-12px; width:44px; height:44px;
+  background-image:url(../img/hand/pin.svg); }
+.brand-row { display:flex; align-items:center; gap:12px; }
+.login-art { width:19%; max-width:76px; }
+.brand-name { font-size:clamp(30px,4vw,40px); margin:0; letter-spacing:.08em; line-height:1.3; }
+.brand-sub-inline { color:var(--olive-2); font-size:14px; }
+.journal-stamp, .paper .topbar .t-left .mark {
+  display:grid; place-items:center; width:50px; height:50px; flex:none; color:var(--red);
+  background:url(../img/hand/stamp-ring.svg) center/contain no-repeat;
+  transform:rotate(11deg); font-size:23px; box-shadow:none; margin-left:auto;
+}
+.brand-sub { color:var(--pen); font-size:16px; margin:22px 0 24px; text-wrap:balance; }
+.login-card label { color:var(--pen); font-size:16px; margin:12px 0 0; }
+.login-card input {
+  font-size:17px; padding:10px 5px; min-height:46px; border:0; border-radius:0;
+  border-bottom:1px solid var(--muted); background:transparent url(../img/hand/sq-tea.svg) bottom/100% 5px no-repeat;
+}
+.login-card input:focus { outline:2px solid var(--olive); outline-offset:2px; box-shadow:none; }
+.login-card input::placeholder { color:var(--muted); opacity:1; }
+.login-card .btn.full { border-radius:4px 9px 4px 8px; font-size:18px; padding:11px;
+  box-shadow:0 3px 0 var(--brand-2); letter-spacing:.16em; }
+#loginErr { margin-top:9px; min-height:24px; color:var(--red); }
+.account-note h2 { margin:0; color:var(--pen); font-size:24px; width:fit-content;
+  background:url(../img/hand/hi-yellow.svg) bottom/100% 14px no-repeat; }
+.fill-tip { margin:4px 0 16px; color:var(--pen); }
+#fillBtns { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px; }
+#fillBtns .btn { grid-column:span 2; border-radius:5px 3px 7px 4px; padding:6px 1px;
+  min-height:42px; font-size:16px; border-color:var(--olive); color:var(--olive-2); }
+#fillBtns .btn:nth-child(-n+2) { grid-column:span 3; color:white; background:var(--olive); }
+#fillBtns .btn:hover { background:var(--olive-2); color:white; }
+.hint-note { margin:16px 0 12px; }
+.hint-note b { color:var(--ink); letter-spacing:.06em; }
+.test-note { padding-top:12px; margin:0; border-top:1px dashed var(--faint); font-size:14px; }
+.test-note b { color:var(--brand-2); }
+@media (max-width:840px) {
+  .login-wrap { flex-direction:column; padding:36px 20px 28px; gap:30px; }
+  .login-card, .account-note { width:min(100%,440px); padding:26px 24px 20px; }
+  .login-card { padding-bottom:8px; }
+  .brand-sub { margin:14px 0; font-size:15px; }
+  .brand-row { gap:8px; }
+  .journal-stamp { width:40px; height:40px; font-size:18px; }
+  .brand-sub-inline { font-size:13px; }
+  .login-card label { margin-top:8px; }
+}
+@media (max-width:385px) {
+  .login-wrap { padding-inline:15px; }
+  .login-card, .account-note { padding-inline:17px; }
+  .login-art { width:16%; }
+  .brand-sub-inline { font-size:12px; }
+  .journal-stamp { width:34px; height:34px; }
+}
+
+/* 班级概览 · 导航与页眉 */
+.paper .topbar { background:var(--card); backdrop-filter:none; }
+.paper .topbar .t-left .mark { width:36px; height:36px; font-size:18px; }
+.paper .topbar .t-left { font-size:17px; }
+.paper .topbar .t-right, .paper .topbar button.link { font-size:14px; }
+.paper .role-chip { color:var(--olive-2); border-color:var(--olive); border-radius:4px; }
+.paper .topbar button.link { border-radius:4px; border-color:var(--muted); }
+.paper .tabs { background-image:var(--weave); }
+.paper .tabs button { font-size:15px; border-radius:3px; }
+.paper .tabs button.active { background:var(--card) url(../img/hand/sq-olive.svg) bottom center/90% 6px no-repeat;
+  color:var(--olive-2); border-color:var(--olive); }
+.paper footer.site { color:var(--muted); font-size:14px; }
+#view-dash .page-head { margin-bottom:20px; }
+#view-dash .ph-icon { width:62px; height:62px; filter:none; }
+#view-dash h2 { font-size:clamp(23px,3vw,30px); }
+#view-dash .page-head p { font-size:15px; }
+#view-dash .card, #metrics {
+  background:var(--card); box-shadow:var(--paper-shadow); border:1px solid var(--line);
+  border-radius:3px 7px 3px 5px; position:relative; min-width:0;
+}
+#metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:20px 0; }
+#metrics:empty { display:none; }
+#metrics .metric { padding:0 8px; text-align:center; border-left:1px dashed var(--line-2); }
+#metrics .metric:first-child { border:0; }
+#metrics .num { font-size:34px; color:var(--brand); }
+#metrics .lbl { font-size:15px; letter-spacing:0; color:var(--pen); margin:4px auto 0; width:fit-content; }
+#metrics .red .num { color:var(--red); }
+#metrics .yellow .num { color:var(--yellow); }
+#metrics .green .num { color:var(--green); }
+#metrics .red .lbl { background:url(../img/hand/hi-red.svg) center bottom/100% auto no-repeat; }
+#metrics .yellow .lbl { background:url(../img/hand/hi-yellow.svg) center bottom/100% auto no-repeat; }
+#metrics .green .lbl { background:url(../img/hand/hi-green.svg) center bottom/100% auto no-repeat; }
+#view-dash .mt { margin-top:26px; }
+#view-dash h3 { font-size:20px; color:var(--brand-2); margin-bottom:12px; }
+.dash-summary { gap:22px; }
+.dash-summary .card::before { width:98px; height:28px; left:auto; top:-12px; right:24px;
+  background-image:url(../img/hand/tape-yellow.svg); }
+.dash-summary .card + .card::before { transform:rotate(6deg); background-image:url(../img/hand/tape-tea.svg); }
+.dash-summary .card:first-child { display:flex; flex-direction:column; }
+#distBar { margin:auto 0 0; }
+#distBar .bar-track { height:26px; border-radius:3px 8px 2px 5px; }
+#distBar .bar-seg { background-image:repeating-linear-gradient(108deg,transparent 0 4px,#ffffff20 4px 5px); }
+#distLegend { flex-wrap:wrap; justify-content:space-between; gap:6px; margin:14px 0 auto; }
+#distLegend .pct { border-radius:3px; font-size:16px; }
+#classMeta .kv { border-bottom:1px dotted var(--line); margin:0; padding:3px 0; font-size:15px;
+  justify-content:space-between; flex-wrap:wrap; }
+#classMeta .kv:last-child { border:0; }
+#recent { scrollbar-color:var(--muted) transparent; }
+.journal-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+  gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+.entry-text { overflow-wrap:anywhere; font-size:14px; color:var(--muted); }
+.entry-text b { color:var(--ink); font-size:16px; }
+.annotation { display:grid; place-items:center; width:9em; min-height:3.4em; font-size:15px;
+  font-weight:600; background:center/contain no-repeat; }
+.annotation.red { color:var(--red); background-image:url(../img/hand/circle-red.svg); transform:rotate(-.5deg); }
+.annotation.yellow { color:var(--yellow); background-image:url(../img/hand/hi-yellow.svg); background-position:center 69%; }
+.annotation.green { color:var(--green); background-image:url(../img/hand/sq-olive.svg); background-position:center 80%; }
+@media (max-width:700px) {
+  .paper .topbar { padding:0 12px; }
+  .paper .topbar .t-left { font-size:15px; gap:5px; }
+  .paper .topbar .t-right { gap:8px; }
+  .paper .topbar .role-chip, .paper #whoClass { display:none; }
+  .paper .tabs { padding:8px 12px; gap:2px; }
+  .paper .tabs button { padding:9px 12px; }
+  .paper .wrap { padding:22px 14px 36px; }
+  #view-dash .ph-icon { width:48px; height:48px; }
+  #view-dash .page-head p { font-size:14px; }
+  #view-dash .card { padding:18px 16px; }
+  #metrics { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:16px; padding:15px 0; }
+  #metrics .metric:nth-child(odd) { border:0; }
+  #metrics .num { font-size:29px; }
+  #metrics .lbl { font-size:14px; }
+  #distLegend .pct { font-size:14px; padding:2px 6px; }
+  .annotation { font-size:14px; width:8em; }
+  .journal-entry { gap:6px; }
+}
+@media (max-width:440px) {
+  .paper .topbar .t-left { font-size:0; }
+  .paper .topbar .t-left .mark { margin:0; }
+  .paper #whoClass { display:inline; }
+}

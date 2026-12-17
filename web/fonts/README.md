@@ -34,3 +34,7 @@ python3 tools/build_pdf_font.py
 ```
 
 正常开发不需要重跑，只有调整字符覆盖范围时才需要。
+
+## 手账页字体
+
+`wenkai-app.woff2` 和 `wenkai-med.woff2` 来自 [霞鹜文楷 Lite v1.530](https://github.com/lxgw/LxgwWenKai-Lite/releases/tag/v1.530) 的 Regular 和 Medium。按站点用字裁剪，子集更名为 Bridge Journal，授权及版权见 [OFL-wenkai.txt](OFL-wenkai.txt)。缺字时浏览器回退到系统字体。

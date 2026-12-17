@@ -7,7 +7,7 @@
  * 重点抓两类问题：
  *   1. JS 运行时异常（任何一个 view 抛错都会让页面局部空白）
  *   2. 渲染后内容为空（结构在但没数据，等于白屏）
- * 另外顺带验证深色主题确实生效（背景是深色、正文是浅色）。
+ * 验证手账主题的作用范围和浏览器栏颜色。
  */
 const fs = require('fs');
 const path = require('path');
@@ -101,18 +101,17 @@ const ROLE_LOGIN = { teacher:['banzhuren123','王老师'], counselor:['xinli123'
 (async () => {
   console.log('===== 全流程走查 =====');
 
-  /* ---------- 0. 深色主题确实生效 ---------- */
+  /* ---------- 0. 登录页纸感主题 ---------- */
   {
     const { w } = boot();
-    /* 主题已从深色改为暖米白（调研 Headspace / Calm / 简单心理 后重构），
-       断言随之改为校验浅色暖调的三个关键变量。 */
-    ok('CSS 定义 --bg 暖米白', /--bg:\s*#FBF7F2/i.test(CSS), '');
-    ok('CSS 定义 --ink 暖深棕', /--ink:\s*#2C2622/i.test(CSS), '');
-    ok('CSS 定义 --card 纯白', /--card:\s*#FFFFFF/i.test(CSS), '');
-    ok('有 theme-color 暖色声明', /name="theme-color"\s+content="#FBF7F2"/i.test(html),
+    ok('登录页启用手账主题', w.document.body.classList.contains('paper'));
+    ok('CSS 定义 --bg 纸色', /--bg:\s*#EFE4CB/i.test(CSS), '');
+    ok('CSS 定义 --ink 暖深棕', /--ink:\s*#2E2418/i.test(CSS), '');
+    ok('CSS 定义 --card 米白', /--card:\s*#FBF6E8/i.test(CSS), '');
+    ok('有 theme-color 暖色声明', /name="theme-color"\s+content="#EFE4CB"/i.test(html),
        (html.match(/theme-color"\s+content="([^"]+)"/) || [])[1]);
     ok('声明 color-scheme: light', /name="color-scheme"\s+content="light"/i.test(html));
-    /* body 背景不再引用浅色。
+    /* body 引用主题变量。
        注意：CSS 里有两条 body 规则（一条只管 margin/padding），
        必须遍历全部取含 background 的那条，不能只匹配第一条。 */
     const bodyRules = [...CSS.matchAll(/(?:^|\n)body\s*\{([^}]*)\}/g)].map(m => m[1]);
@@ -150,6 +149,15 @@ const ROLE_LOGIN = { teacher:['banzhuren123','王老师'], counselor:['xinli123'
       btn.click();
       await sleep(180);
 
+      const paper = role === 'teacher' && v === 'dash';
+      ok(`[${role}/${v}] 主题与浏览器栏一致`, d.body.classList.contains('paper') === paper &&
+         d.querySelector('meta[name="theme-color"]').content === (paper ? '#EFE4CB' : '#FBF7F2'));
+      if (paper) {
+        for (const level of ['red','yellow','green']) {
+          const tag = d.querySelector('#recent .annotation.' + level);
+          ok(`风险批注 ${level} 保留分级文字`, text(tag) === w.RB.ui.LV[level].txt);
+        }
+      }
       const view = d.getElementById('view-' + v);
       ok(`[${role}/${v}] 视图已激活`, view && view.classList.contains('active'),
          view && view.className);
@@ -160,6 +168,9 @@ const ROLE_LOGIN = { teacher:['banzhuren123','王老师'], counselor:['xinli123'
          view ? String(text(view).length) : 'null');
     }
 
+    d.getElementById('logout').click();
+    ok(`[${role}] 退出恢复纸色`, d.body.classList.contains('paper') &&
+       d.querySelector('meta[name="theme-color"]').content === '#EFE4CB');
     ok(`[${role}] 全程无 JS 异常`, errors.length === 0, errors.slice(0, 2).join(' | '));
   }
 

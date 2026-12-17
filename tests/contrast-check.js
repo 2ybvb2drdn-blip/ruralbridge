@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* ============================================================
- * 深色主题对比度检查
+ * 手账主题对比度检查
  *
  * 为什么需要这个：
- *   深色化最容易出的问题是「某些文字在深底上变成看不见的灰」。
+ *   检查浅色纸面上的文字、控件边框和焦点。
  *   截图工具在本机不稳定，肉眼又无法逐页确认，
  *   所以用 WCAG 对比度公式做机器验收——这是可证明的。
  *
@@ -90,6 +90,14 @@ const G = n => val(n);
 /* ---------- 检查项 ---------- */
 /* [说明, 前景变量, 背景变量, 最低要求, 是否大字] */
 const CHECKS = [
+  ['输入框下边线与退出按钮', 'muted', 'card', 3],
+  ['快捷按钮边框', 'olive', 'note', 3],
+  ['快捷按钮文字', 'olive-2', 'card', 4.5],
+  ['焦点 / 便笺', 'olive-2', 'note', 3],
+  ['焦点 / 页面', 'olive-2', 'bg', 3],
+  ['输入焦点与导航选中边框', 'olive', 'card', 3],
+  ['便笺正文', 'muted', 'note', 4.5],
+  ['便笺说明', 'pen', 'note', 4.5],
   ['正文 ink / 页面底色',        'ink',   'bg',      4.5],
   ['正文 ink / 卡片',            'ink',   'card',    4.5],
   ['正文 ink / 卡片内层',        'ink',   'card-2',  4.5],
@@ -114,12 +122,12 @@ const CHECKS = [
 const cnt = { pass: 0, fail: 0 };
 const rows = [];
 
-console.log('深色主题对比度检查（WCAG 2.1）');
+console.log('手账主题对比度检查（WCAG 2.1）');
 console.log('='.repeat(72));
 
 CHECKS.forEach(([label, fgName, bgName, min]) => {
   const fg = G(fgName), bg = G(bgName);
-  if (!fg || !bg) { console.log(`  ? ${label} — 变量未定义`); return; }
+  if (!fg || !bg) { cnt.fail++; console.log(`  ? ${label} — 变量未定义`); return; }
   const r = ratio(flatten(fg, bg), bg);
   const ok = r >= min;
   if (ok) cnt.pass++; else cnt.fail++;
@@ -154,7 +162,7 @@ console.log('-'.repeat(72));
    这里必须跟着改，否则测的是已经不存在的配色。 */
 console.log('\n主按钮（白字压品牌底，需 >= 4.5）');
 console.log('-'.repeat(72));
-[['brand','主按钮'],['brand-2','主按钮 hover']].forEach(([n,label]) => {
+[['brand','主按钮'],['brand-2','主按钮 hover'],['olive','角色按钮'],['olive-2','角色按钮 hover']].forEach(([n,label]) => {
   const bg = G(n);
   const fg = parse('#ffffff');
   const r = ratio(fg, bg);
@@ -163,13 +171,11 @@ console.log('-'.repeat(72));
   console.log(`  ${ok ? 'OK ' : 'FAIL'} ${label.padEnd(30)} ${r.toFixed(2)}:1  (需 4.5)`);
 });
 
-/* ---------- 边框可见性（非文字，3:1） ---------- */
-console.log('\n边框/分隔线（非文字元素，需 >= 3:1 才看得出）');
-console.log('-'.repeat(72));
-[['line','卡片描边 line'],['line-2','控件描边 line-2']].forEach(([n,label]) => {
+/* 仅装饰分隔线沿用项目可见性检查，交互边框在 CHECKS 中按 3:1 检查。 */
+console.log('\n装饰性分隔线');
+[['line','卡片描边 line'],['line-2','指标分隔线 line-2']].forEach(([n,label]) => {
   const fg = G(n), bg = G('card');
   const r = ratio(fg, bg);
-  /* 装饰性分隔线 1.5:1 可接受，控件边框需 3:1；这里按控件标准卡 */
   const ok = r >= 1.3;
   if (ok) cnt.pass++; else cnt.fail++;
   console.log(`  ${ok ? 'OK ' : 'FAIL'} ${label.padEnd(30)} ${r.toFixed(2)}:1  (需 >=1.3 可见)`);

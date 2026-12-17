@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FBF7F2">
+<meta name="theme-color" content="#EFE4CB">
 <meta name="color-scheme" content="light">
 <meta name="description" content="乡育心桥 RuralBridge — 乡村学生心理成长与教师辅助 Agent。轻量化心理问卷 + 多模态日常记录，AI 自动生成班级心理晴雨表与个体干预方案；班主任与心理教师双角色差异化工作流。">
 <title>乡育心桥 · RuralBridge | 乡村学生心理成长与教师辅助 Agent</title>
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="paper">
 
 <!-- ================= 登录页 ================= -->
 <div class="login-wrap" id="login">
   <form class="login-card" id="loginForm" autocomplete="off">
-    <img class="login-art" src="img/seedling.png" alt="">
     <div class="brand-row">
+      <img class="login-art" src="img/hand/doodle-seedling.svg" alt="" aria-hidden="true">
       <div>
-        <div class="brand-name">乡育心桥</div>
+        <h1 class="brand-name">乡育心桥</h1>
         <div class="brand-sub-inline">RuralBridge · 乡村学生心理支持</div>
       </div>
+      <span class="journal-stamp" aria-hidden="true">桥</span>
     </div>
-    <div class="brand-sub">一座桥，连着孩子的心里话和愿意听的大人</div>
+    <p class="brand-sub">一座桥，连着孩子的心里话和愿意听的大人</p>
 
     <label class="field" for="u">账号</label>
     <input type="text" id="u" placeholder="请输入账号" autocomplete="username">
@@ -30,27 +31,24 @@
     <input type="password" id="p" placeholder="请输入密码" autocomplete="current-password">
 
     <button class="btn full" type="submit">登 录</button>
-    <div class="err" id="loginErr"></div>
-
-    <div class="hint">
-      <b>测试账号（点击一键填入）</b>
-      <div id="fillBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
-        <button type="button" class="btn ghost sm" data-fill="banzhuren123">班主任</button>
-        <button type="button" class="btn ghost sm" data-fill="xinli123">心理教师</button>
-        <button type="button" class="btn ghost sm" data-fill="student1">学生1</button>
-        <button type="button" class="btn ghost sm" data-fill="student2">学生2</button>
-        <button type="button" class="btn ghost sm" data-fill="student3">学生3</button>
-        <button type="button" class="btn ghost sm" data-fill="student4">学生4</button>
-        <button type="button" class="btn ghost sm" data-fill="student5">学生5</button>
-      </div>
-      <div class="hint-note">
-        密码统一为 <b>12345678</b>。班主任与心理老师进入工作台，学生进入问卷与记录页。
-      </div>
-    </div>
-    <div class="warm-note">
-      <b>测试环境</b>：下面的数据都由测试学生账号真实填写产生，老师端会实时读到。
-    </div>
+    <div class="err" id="loginErr" role="alert"></div>
   </form>
+
+  <aside class="account-note" aria-labelledby="accountTitle">
+    <h2 id="accountTitle">测试账号</h2>
+    <p class="fill-tip">点击角色，一键填入账号和密码</p>
+    <div id="fillBtns">
+      <button type="button" class="btn ghost sm" data-fill="banzhuren123">班主任</button>
+      <button type="button" class="btn ghost sm" data-fill="xinli123">心理教师</button>
+      <button type="button" class="btn ghost sm" data-fill="student1">学生1</button>
+      <button type="button" class="btn ghost sm" data-fill="student2">学生2</button>
+      <button type="button" class="btn ghost sm" data-fill="student3">学生3</button>
+      <button type="button" class="btn ghost sm" data-fill="student4">学生4</button>
+      <button type="button" class="btn ghost sm" data-fill="student5">学生5</button>
+    </div>
+    <p class="hint-note">密码统一为 <b>12345678</b>。老师进入工作台，学生进入问卷与记录页。</p>
+    <p class="test-note"><b>测试环境</b> · 测试学生提交的内容，老师可以实时看到。</p>
+  </aside>
 </div>
 
 <!-- ================= 应用主体 ================= -->
@@ -72,7 +70,7 @@
     <!-- ============ 班主任：班级概览 ============ -->
     <section class="view" id="view-dash">
       <div class="page-head">
-        <img class="ph-icon" src="img/sun.png" alt="">
+        <img class="ph-icon" src="img/hand/doodle-sun.svg" alt="" aria-hidden="true">
         <div class="ph-text">
           <h2>班级心理晴雨表</h2>
           <p>数据来自学生真实提交，每次提交后这里会自动更新</p>
@@ -80,11 +78,11 @@
       </div>
       <div id="metrics"></div>
 
-      <div class="grid g2 mt">
+      <div class="grid g2 mt dash-summary">
         <div class="card">
           <h3>风险分布</h3>
           <div id="distBar"></div>
-          <div class="trend-legend" id="distLegend" style="flex-wrap:wrap;gap:10px"></div>
+          <div class="trend-legend" id="distLegend"></div>
         </div>
         <div class="card">
           <h3>班级信息</h3>
@@ -94,7 +92,7 @@
 
       <div class="card mt">
         <h3>最近提交</h3>
-        <div id="recent" class="scroll-box"></div>
+        <div id="recent" class="scroll-box" role="list" aria-label="最近提交"></div>
       </div>
     </section>
 

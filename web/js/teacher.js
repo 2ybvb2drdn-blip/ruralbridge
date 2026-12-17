@@ -190,6 +190,7 @@
       $('#distBar').innerHTML = notice('warning', '数据读取失败', d.error || '未知错误');
       $('#distLegend').innerHTML = '';
       $('#classMeta').innerHTML = '';
+      $('#recent').innerHTML = '';
       return;
     }
 
@@ -221,11 +222,13 @@
 
     const recent = (d.submissions || []).slice(0, 6);
     $('#recent').innerHTML = recent.length ? recent.map(s => `
-      <div class="notice info"><div>
-        <div class="ttl">${esc(s.name)} · ${s.type === 'questionnaire' ? '心理问卷' : '日常记录'}
-          <span class="pill ${s.level}" style="margin-left:6px">${LV[s.level].txt}</span></div>
-        <div>${esc(s.riskType || '—')} · ${ts(s.createdAt)}</div>
-      </div></div>`).join('') : empty('暂无提交记录');
+      <div class="journal-entry" role="listitem">
+        <div class="entry-text">
+          <b>${esc(s.name)} · ${s.type === 'questionnaire' ? '心理问卷' : '日常记录'}</b>
+          <div>${esc(s.riskType || '—')} · ${ts(s.createdAt)}</div>
+        </div>
+        <span class="annotation ${esc(s.level)}">${LV[s.level].txt}</span>
+      </div>`).join('') : empty('暂无提交记录');
 
     /* 底部两个跳转按钮已删除（与标签栏重复）。
        待办计数改到标签栏「行动台账」角标上，刷新一次保证进页面时就是最新。 */

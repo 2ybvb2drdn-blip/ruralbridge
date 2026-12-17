@@ -110,6 +110,7 @@ async function login(w) {
     await login(w2);
     w2.RB.state.data = { ok: false, error: '模拟服务端不可用', students: [], submissions: [], stats: {} };
     w2.RB.route('dash'); await sleep(200);
+    ok('读取失败清除上次提交', !text(w2.document.getElementById('recent')));
     const t2 = text(w2.document.getElementById('view-dash'));
     ok('数据失败时有明确提示',
        t2.includes('失败') || t2.includes('不可用') || t2.includes('未知'),

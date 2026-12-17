@@ -14,6 +14,7 @@
   }
 
   async function enterApp() {
+    U.setPaper(RB.state.user.role === 'teacher');
     $('#login').style.display = 'none';
     $('#app').style.display = 'block';
 
@@ -41,6 +42,7 @@
     RB.state.tab = null;
 
     $('#app').style.display = 'none';
+    U.setPaper(true);
     $('#login').style.display = 'flex';
     $('#qResult').innerHTML = '';
     $('#recResult').innerHTML = '';

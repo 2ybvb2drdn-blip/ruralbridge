@@ -120,10 +120,18 @@
   RB.state = { user:null, tab:null, answers:{}, tags:[], data:null, loading:false };
   RB.views = {};
 
+  // 同步页面与移动端浏览器栏。仅登录和班主任概览使用纸色。
+  function setPaper(enabled) {
+    document.body.classList.toggle('paper', enabled);
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = enabled ? '#EFE4CB' : '#FBF7F2';
+  }
+
   RB.route = function (tab) {
     const u = RB.state.user;
     if (!u) return;
     RB.state.tab = tab;
+    setPaper(u.role === 'teacher' && tab === 'dash');
     $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
     window.scrollTo({ top:0, behavior:'smooth' });
@@ -228,6 +236,6 @@
 
   RB.ui = {
     $, $$, esc, LV, metric, kv, notice, empty, steps, bulletList, pill, aiBlock, loading, ts,
-    lsGet, lsSet, renderChrome, renderBanner, renderNavBadge
+    lsGet, lsSet, setPaper, renderChrome, renderBanner, renderNavBadge
   };
 })();
